@@ -1,0 +1,211 @@
+// Version: 1.0.0
+type Address__166294866 =
+  {
+    addressLine1 : Text;
+    addressLine2 : Text;
+    city : Text;
+    fullName : Text;
+    phone : Text;
+    postalCode : Text;
+    province : Text
+  };
+type Address__175912953 = Address__166294866;
+type Address__274428118 = Address__166294866;
+type CartId__386285695 = Text;
+type CartId__482358155 = CartId__386285695;
+type CartItem__1044444615 =
+  {
+    priceSnapshot : Nat;
+    productId : ProductId__593108714;
+    productImage : Text;
+    productName : Text;
+    quantity : Nat;
+    variantDesc : ?Text;
+    variantId : ?Nat
+  };
+type Cart__949090555 =
+  {
+    createdAt : Timestamp__962798663;
+    id : CartId__482358155;
+    items : [CartItem__1044444615];
+    updatedAt : Timestamp__962798663;
+    userId : ?UserId__158757552
+  };
+type Category__8224233 = Category__936342486;
+type Category__936342486 =
+  {
+    #Beauty;
+    #Electronics;
+    #Fashion;
+    #Food;
+    #HomeAndLiving;
+    #Kids;
+    #PetSupplies;
+    #Sports
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OrderId__197865225 = Nat;
+type OrderId__521176343 = OrderId__197865225;
+type OrderId__94509223 = OrderId__197865225;
+type OrderItem__241319351 =
+  {
+    productId : ProductId__160010635;
+    productImage : Text;
+    productName : Text;
+    quantity : Nat;
+    totalPrice : Nat;
+    unitPrice : Nat;
+    variantDesc : ?Text;
+    variantId : ?Nat
+  };
+type OrderStatus__272730104 = OrderStatus__393009242;
+type OrderStatus__393009242 =
+  {#Cancelled; #Confirmed; #Delivered; #OutForDelivery; #Packed; #Shipped};
+type Order__141779993 =
+  {
+    createdAt : Timestamp__813860109;
+    customerEmail : Text;
+    customerName : Text;
+    customerPhone : Text;
+    id : OrderId__521176343;
+    items : [OrderItem__241319351];
+    notes : Text;
+    paymentMethod : PaymentMethod__972042942;
+    shippingAddress : Address__175912953;
+    shippingFee : Nat;
+    status : OrderStatus__272730104;
+    subtotal : Nat;
+    totalAmount : Nat;
+    trackingTimeline : [TrackingEvent__565184504];
+    updatedAt : Timestamp__813860109;
+    userId : ?UserId__41638867
+  };
+type PaymentMethod__46913440 =
+  {#BankTransfer; #Card; #CashOnDelivery; #EasyPaisa; #JazzCash};
+type PaymentMethod__972042942 = PaymentMethod__46913440;
+type ProductId__160010635 = Nat;
+type ProductId__323906871 = ProductId__160010635;
+type ProductId__442338476 = ProductId__160010635;
+type ProductId__593108714 = ProductId__160010635;
+type ProductId__707132090 = ProductId__160010635;
+type ProductVariant__876448272 =
+  {
+    color : ?Text;
+    id : Nat;
+    material : ?Text;
+    priceDelta : Int;
+    size : ?Text;
+    stock : Nat
+  };
+type Product__750902660 =
+  {
+    category : Category__8224233;
+    createdAt : Timestamp__77860887;
+    description : Text;
+    id : ProductId__442338476;
+    images : [Text];
+    isBestseller : Bool;
+    isFeatured : Bool;
+    isNew : Bool;
+    name : Text;
+    price : Nat;
+    rating : Float;
+    reviewCount : Nat;
+    seo : SeoData__647800005;
+    tags : [Text];
+    totalStock : Nat;
+    updatedAt : Timestamp__77860887;
+    variants : [ProductVariant__876448272]
+  };
+type ReviewId__286800634 = ReviewId__496285678;
+type ReviewId__496285678 = Nat;
+type Review__513345496 =
+  {
+    comment : Text;
+    createdAt : Timestamp__952878099;
+    helpfulCount : Nat;
+    id : ReviewId__286800634;
+    isVerifiedPurchase : Bool;
+    productId : ProductId__707132090;
+    rating : Nat;
+    userId : UserId__846737412;
+    userName : Text
+  };
+type SeoData__559828337 = {metaDesc : Text; metaTitle : Text; slug : Text};
+type SeoData__647800005 = SeoData__559828337;
+type Timestamp__301639476 = Int;
+type Timestamp__778030842 = Timestamp__301639476;
+type Timestamp__77860887 = Timestamp__301639476;
+type Timestamp__813860109 = Timestamp__301639476;
+type Timestamp__952878099 = Timestamp__301639476;
+type Timestamp__962798663 = Timestamp__301639476;
+type TrackingEvent__565184504 =
+  {
+    note : Text;
+    status : OrderStatus__272730104;
+    timestamp : Timestamp__813860109
+  };
+type UserId__1043627770 = UserId__158757552;
+type UserId__158757552 = Principal;
+type UserId__41638867 = UserId__158757552;
+type UserId__846737412 = UserId__158757552;
+type UserRole__41952412 = UserRole__451090586;
+type UserRole__451090586 = {#Admin; #Customer};
+type User__98118558 =
+  {
+    addresses : [Address__274428118];
+    createdAt : Timestamp__778030842;
+    email : Text;
+    id : UserId__1043627770;
+    name : Text;
+    orderIds : [OrderId__94509223];
+    passwordHash : Text;
+    phone : Text;
+    role : UserRole__41952412;
+    updatedAt : Timestamp__778030842;
+    wishlist : [ProductId__323906871]
+  };
+actor {
+  stable adminSet :
+    {var root : Node__46230540<Text, Bool>; var size : Nat__490723111};
+  stable carts :
+    {
+      var root : Node__46230540<CartId__482358155, Cart__949090555>;
+      var size : Nat__490723111
+    };
+  stable counters :
+    {var root : Node__46230540<Text, Nat>; var size : Nat__490723111};
+  stable emailIndex :
+    {
+      var root : Node__46230540<Text, UserId__1043627770>;
+      var size : Nat__490723111
+    };
+  stable orders :
+    {
+      var root : Node__46230540<OrderId__521176343, Order__141779993>;
+      var size : Nat__490723111
+    };
+  stable products :
+    {
+      var root : Node__46230540<ProductId__442338476, Product__750902660>;
+      var size : Nat__490723111
+    };
+  stable reviews :
+    {
+      var root : Node__46230540<ReviewId__286800634, Review__513345496>;
+      var size : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<UserId__1043627770, User__98118558>;
+      var size : Nat__490723111
+    }
+};

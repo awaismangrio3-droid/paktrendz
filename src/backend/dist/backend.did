@@ -1,0 +1,317 @@
+type UserRole = 
+ variant {
+   Admin;
+   Customer;
+ };
+type UserId = principal;
+type UpdateProfileInput = 
+ record {
+   name: opt text;
+   phone: opt text;
+ };
+type UpdateProductInput = 
+ record {
+   category: opt Category;
+   description: opt text;
+   id: ProductId;
+   images: opt vec text;
+   isBestseller: opt bool;
+   isFeatured: opt bool;
+   isNew: opt bool;
+   name: opt text;
+   price: opt nat;
+   seo: opt SeoData;
+   tags: opt vec text;
+   variants: opt vec ProductVariant;
+ };
+type UpdateOrderStatusInput = 
+ record {
+   note: text;
+   orderId: OrderId;
+   status: OrderStatus;
+ };
+type UpdateCartItemInput = 
+ record {
+   cartId: CartId;
+   productId: ProductId;
+   quantity: nat;
+   variantId: opt nat;
+ };
+type TrackingEvent = 
+ record {
+   note: text;
+   status: OrderStatus;
+   timestamp: Timestamp;
+ };
+type Timestamp = int;
+type SeoData = 
+ record {
+   metaDesc: text;
+   metaTitle: text;
+   slug: text;
+ };
+type ReviewId = nat;
+type Review = 
+ record {
+   comment: text;
+   createdAt: Timestamp;
+   helpfulCount: nat;
+   id: ReviewId;
+   isVerifiedPurchase: bool;
+   productId: ProductId;
+   rating: nat;
+   userId: UserId;
+   userName: text;
+ };
+type RegisterInput = 
+ record {
+   email: text;
+   name: text;
+   password: text;
+   phone: text;
+ };
+type PublicUser = 
+ record {
+   addresses: vec Address;
+   email: text;
+   id: UserId;
+   name: text;
+   orderIds: vec OrderId;
+   phone: text;
+   role: UserRole;
+   wishlist: vec ProductId;
+ };
+type ProductVariant = 
+ record {
+   color: opt text;
+   id: nat;
+   material: opt text;
+   priceDelta: int;
+   size: opt text;
+   stock: nat;
+ };
+type ProductId = nat;
+type ProductFilter = 
+ record {
+   category: opt Category;
+   isBestseller: opt bool;
+   isFeatured: opt bool;
+   isNew: opt bool;
+   maxPrice: opt nat;
+   minPrice: opt nat;
+   minRating: opt float64;
+   searchTerm: opt text;
+   tags: opt vec text;
+ };
+type Product = 
+ record {
+   category: Category;
+   createdAt: Timestamp;
+   description: text;
+   id: ProductId;
+   images: vec text;
+   isBestseller: bool;
+   isFeatured: bool;
+   isNew: bool;
+   name: text;
+   price: nat;
+   rating: float64;
+   reviewCount: nat;
+   seo: SeoData;
+   tags: vec text;
+   totalStock: nat;
+   updatedAt: Timestamp;
+   variants: vec ProductVariant;
+ };
+type PaymentMethod = 
+ variant {
+   BankTransfer;
+   Card;
+   CashOnDelivery;
+   EasyPaisa;
+   JazzCash;
+ };
+type OrderStatus = 
+ variant {
+   Cancelled;
+   Confirmed;
+   Delivered;
+   OutForDelivery;
+   Packed;
+   Shipped;
+ };
+type OrderItem = 
+ record {
+   productId: ProductId;
+   productImage: text;
+   productName: text;
+   quantity: nat;
+   totalPrice: nat;
+   unitPrice: nat;
+   variantDesc: opt text;
+   variantId: opt nat;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   customerEmail: text;
+   customerName: text;
+   customerPhone: text;
+   id: OrderId;
+   items: vec OrderItem;
+   notes: text;
+   paymentMethod: PaymentMethod;
+   shippingAddress: Address;
+   shippingFee: nat;
+   status: OrderStatus;
+   subtotal: nat;
+   totalAmount: nat;
+   trackingTimeline: vec TrackingEvent;
+   updatedAt: Timestamp;
+   userId: opt UserId;
+ };
+type LoginInput = 
+ record {
+   email: text;
+   password: text;
+ };
+type CreateReviewInput = 
+ record {
+   comment: text;
+   productId: ProductId;
+   rating: nat;
+ };
+type CreateProductInput = 
+ record {
+   category: Category;
+   description: text;
+   images: vec text;
+   isBestseller: bool;
+   isFeatured: bool;
+   isNew: bool;
+   name: text;
+   price: nat;
+   seo: SeoData;
+   tags: vec text;
+   variants: vec ProductVariant;
+ };
+type CreateOrderInput = 
+ record {
+   customerEmail: text;
+   customerName: text;
+   customerPhone: text;
+   items: vec OrderItem;
+   notes: text;
+   paymentMethod: PaymentMethod;
+   shippingAddress: Address;
+   userId: opt UserId;
+ };
+type Category = 
+ variant {
+   Beauty;
+   Electronics;
+   Fashion;
+   Food;
+   HomeAndLiving;
+   Kids;
+   PetSupplies;
+   Sports;
+ };
+type CartItem = 
+ record {
+   priceSnapshot: nat;
+   productId: ProductId;
+   productImage: text;
+   productName: text;
+   quantity: nat;
+   variantDesc: opt text;
+   variantId: opt nat;
+ };
+type CartId = text;
+type Cart = 
+ record {
+   createdAt: Timestamp;
+   id: CartId;
+   items: vec CartItem;
+   updatedAt: Timestamp;
+   userId: opt UserId;
+ };
+type Address = 
+ record {
+   addressLine1: text;
+   addressLine2: text;
+   city: text;
+   fullName: text;
+   phone: text;
+   postalCode: text;
+   province: text;
+ };
+type AddToCartInput = 
+ record {
+   cartId: CartId;
+   productId: ProductId;
+   quantity: nat;
+   variantId: opt nat;
+ };
+service : {
+  addMyAddress: (address: Address) -> (opt PublicUser);
+  addToCart: (input: AddToCartInput) -> (Cart);
+  adminOverview: () -> (record {
+                          isAdminCaller: bool;
+                          totalUsers: nat;
+                        });
+  cancelOrder: (orderId: OrderId) -> (opt Order);
+  clearCart: (cartId: CartId) -> ();
+  createOrder: (input: CreateOrderInput) -> (Order);
+  createProduct: (input: CreateProductInput) -> (Product);
+  createReview: (input: CreateReviewInput) -> (Review);
+  deleteProduct: (id: ProductId) -> (bool);
+  deleteReview: (reviewId: ReviewId) -> (bool);
+  getAdminOverview: () ->
+   (record {
+      recentOrderIds: vec nat;
+      totalCustomers: nat;
+      totalOrders: nat;
+      totalProducts: nat;
+      totalRevenue: nat;
+    });
+  getBestsellers: (limit: nat) -> (vec Product) query;
+  getCart: (cartId: CartId) -> (opt Cart) query;
+  getFeaturedProducts: (limit: nat) -> (vec Product) query;
+  getMyOrders: () -> (vec Order);
+  getMyProfile: () -> (opt PublicUser);
+  getOrder: (id: OrderId) -> (opt Order) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  getProductBySlug: (slug: text) -> (opt Product) query;
+  getProductReviews: (productId: ProductId) -> (vec Review) query;
+  getProductsByCategory: (category: Category) -> (vec Product) query;
+  getUserById: (id: UserId) -> (opt PublicUser);
+  initAdmin: () -> (bool);
+  isAdmin: (caller: UserId) -> (bool) query;
+  listAllOrders: (page: nat, pageSize: nat) -> (vec Order);
+  listAllUsers: (page: nat, pageSize: nat) -> (vec PublicUser);
+  listProducts: (filter: opt ProductFilter, page: nat, pageSize: nat) ->
+   (vec Product) query;
+  login: (input: LoginInput) ->
+   (variant {
+      invalidCredentials;
+      ok: PublicUser;
+    });
+  markReviewHelpful: (reviewId: ReviewId) -> (opt Review);
+  mergeGuestCart: (guestCartId: CartId) -> (Cart);
+  register: (input: RegisterInput) ->
+   (variant {
+      emailTaken;
+      invalidInput: text;
+      ok: PublicUser;
+    });
+  removeFromCart: (cartId: CartId, productId: ProductId, variantId:
+   opt nat) -> (Cart);
+  seedInitialProducts: () -> (nat);
+  toggleWishlist: (productId: ProductId, add: bool) -> (opt PublicUser);
+  updateCartItem: (input: UpdateCartItemInput) -> (Cart);
+  updateMyProfile: (input: UpdateProfileInput) -> (opt PublicUser);
+  updateOrderStatus: (input: UpdateOrderStatusInput) -> (opt Order);
+  updateProduct: (input: UpdateProductInput) -> (opt Product);
+}
